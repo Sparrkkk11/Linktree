@@ -1,109 +1,1075 @@
+/* ==========================================================================
+   SPARKLE × SPARXIE — Fused Dual-Theme Design System for Linktree
+   Combines Sparkle (Crimson Velvet, Gold Seigaiha, Fox Mask, Cinzel/Fauna)
+   with Sparxie (Harlequin Diamond, .exe Chrome, Playing Cards, RGB Glitch,
+   Neon Cyan/Magenta, Barlow Condensed / Pixelify Sans / JetBrains Mono)
+   ========================================================================== */
+
 :root {
-    --background: #522258;
-    --main: #8C3061;
-    --secondary: #C63C51;    
-    --text: #D95F59;
-    --stroke: #522258;
+    /* Sparkle Palette */
+    --sparkle-bg: #16080f;
+    --sparkle-plum: #2d1826;
+    --sparkle-crimson: #8c2c47;
+    --sparkle-gold: #ebc78d;
+    --sparkle-gold-light: #f6e6c8;
+    --sparkle-gold-border: #c99b63;
+    --sparkle-rose-border: #8a6a74;
+    --sparkle-ink: #fff0e7;
+
+    /* Sparxie Palette */
+    --sparxie-bg: #281311;
+    --sparxie-panel: #291f24;
+    --sparxie-cream: #f7eee5;
+    --sparxie-cream-tint: #e2c4bb;
+    --sparxie-border: #c89a8f;
+    --sparxie-maroon: #5a1a28;
+    --sparxie-crimson: #a73346;
+    --sparxie-ink-dark: #120808;
+    --sparxie-cyan: #4de8ff;
+    --sparxie-magenta: #ff4fd8;
+    --sparxie-yellow: #ffe14d;
+    --sparxie-live: #d62b4b;
+
+    /* Typography */
+    --font-cinzel: 'Cinzel', Georgia, serif;
+    --font-fauna: 'Fauna One', Georgia, serif;
+    --font-sparx-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+    --font-sparx-body: 'DM Sans', system-ui, sans-serif;
+    --font-sparx-mono: 'JetBrains Mono', Consolas, monospace;
+    --font-sparx-pixel: 'Pixelify Sans', 'JetBrains Mono', monospace;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
-    background-color: var(--background);
     margin: 0;
-    font-family: 'poppins', sans-serif; 
-}
-
-header {
-    width: 100%;
+    min-height: 100dvh;
+    position: relative;
+    overflow-x: clip;
+    color: var(--sparkle-ink);
+    font-family: var(--font-sparx-body);
+    -webkit-font-smoothing: antialiased;
     display: flex;
     flex-direction: column;
     align-items: center;
+
+    /* Fused Stage Background: Sparkle Crimson/Plum Blooms + Sparxie Neon Glow + Harlequin Diamond Tile */
+    background-color: #1c0b12;
+    background-image:
+        radial-gradient(ellipse 58% 460px at 80% 18%, rgba(179, 18, 47, 0.48) 0%, rgba(179, 18, 47, 0) 100%),
+        radial-gradient(ellipse 55% 520px at 16% 78%, rgba(72, 20, 52, 0.78) 0%, rgba(72, 20, 52, 0) 100%),
+        radial-gradient(ellipse 42% 380px at 14% 24%, rgba(255, 79, 216, 0.12) 0%, rgba(255, 79, 216, 0) 100%),
+        radial-gradient(ellipse 40% 360px at 86% 84%, rgba(77, 232, 255, 0.09) 0%, rgba(77, 232, 255, 0) 100%),
+        url("assets/latar-berlian.svg");
+    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+    background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 26.7px 26.7px;
 }
 
-.header-svg {
+/* ==========================================================================
+   BACKGROUND LAYERS (Sparkle Seigaiha + Fox Watermark + Vignette)
+   ========================================================================== */
+.bg-seigaiha {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.2;
+    background-image: url("assets/seigaiha.png");
+    background-repeat: repeat;
+    background-size: 60px 30px;
+}
+
+.bg-fox-watermark {
+    position: fixed;
+    top: -90px;
+    right: -180px;
+    width: 680px;
+    height: 680px;
+    pointer-events: none;
+    z-index: 0;
+    mix-blend-mode: color-dodge;
+    opacity: 0.24;
+    transform: rotate(22deg);
+}
+
+.bg-fox-watermark img {
     width: 100%;
+    height: 100%;
+    object-fit: contain;
 }
 
-.header-logo {
-    max-width: 180px;
-    border: 2px solid var(--secondary);
-    border-radius: 50%;
-    margin-top: -15%;
-    justify-content: center;
+.bg-vignette {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background: radial-gradient(
+        ellipse 82% 62% at 50% 45%,
+        rgba(10, 3, 7, 0) 45%,
+        rgba(10, 3, 7, 0.72) 100%
+    );
+}
+
+/* ==========================================================================
+   AMBIENT FLOATING PARTICLES (Sakura Petals + Pixel Hearts)
+   ========================================================================== */
+.ambient-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.ambient-petal {
+    position: absolute;
+    opacity: 0;
+    animation: petal-drift 7.5s ease-in-out infinite;
+}
+
+.petal-1 { top: 22%; left: 10%; width: 22px; animation-delay: 0s; }
+.petal-2 { top: 56%; left: 16%; width: 26px; animation-delay: 2.5s; }
+.petal-3 { top: 38%; right: 12%; width: 18px; animation-delay: 4.8s; }
+
+.ambient-heart {
+    position: absolute;
+    opacity: 0;
+    animation: pixel-heart-rise 5.4s ease-out infinite;
+}
+
+.heart-1 { bottom: 14%; right: 14%; animation-delay: 0.6s; }
+.heart-2 { bottom: 20%; left: 14%; animation-delay: 2.3s; }
+.heart-3 { bottom: 10%; right: 24%; animation-delay: 3.9s; }
+
+/* ==========================================================================
+   TOP FUSED MARQUEE RIBBON
+   ========================================================================== */
+.marquee-ribbon {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    overflow: hidden;
+    background: linear-gradient(90deg, #56242d 0%, #8c2c47 50%, #56242d 100%);
+    border-bottom: 2.5px solid var(--sparxie-ink-dark);
+    box-shadow: 0 8px 24px rgba(8, 2, 5, 0.5);
+}
+
+.marquee-neon-line {
+    height: 3px;
+    width: 100%;
+    background: linear-gradient(90deg, var(--sparxie-cyan) 0%, var(--sparxie-magenta) 50%, var(--sparkle-gold) 100%);
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    padding: 8px 0;
+    animation: marquee-scroll 28s linear infinite;
+}
+
+.marquee-group {
+    display: flex;
     align-items: center;
-    box-shadow: -3px 5px 15px 5px rgba(0, 0, 0, 0.342);
+    gap: 18px;
+    padding-right: 18px;
 }
 
-img {
-    border-radius: 50%;
+.marquee-word {
+    white-space: nowrap;
+    letter-spacing: 0.08em;
+}
+
+.sparkle-word {
+    font-family: var(--font-fauna);
+    font-size: 13.5px;
+    color: var(--sparkle-gold-light);
+}
+
+.sparx-word {
+    font-family: var(--font-sparx-display);
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--sparxie-cream);
+}
+
+.marquee-star {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+.marquee-suit {
+    font-size: 15px;
+    line-height: 1;
+}
+
+.suit-pink { color: var(--sparxie-magenta); }
+.suit-cyan { color: var(--sparxie-cyan); }
+.suit-gold { color: var(--sparxie-yellow); }
+
+/* ==========================================================================
+   MAIN STAGE & FLANKING DUAL CHIBIS
+   ========================================================================== */
+.stage-wrapper {
+    position: relative;
+    z-index: 2;
     width: 100%;
+    max-width: 1120px;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 36px 18px 24px;
 }
 
-.header-text {
+.chibi-cameo {
+    position: absolute;
+    bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.chibi-left {
+    left: 16px;
+}
+
+.chibi-right {
+    right: 16px;
+}
+
+.chibi-img {
+    width: 215px;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 16px 28px rgba(10, 3, 7, 0.72));
+    animation: chibi-bob 3.8s ease-in-out infinite;
+}
+
+.chibi-right .chibi-img {
+    animation-delay: 1.4s;
+}
+
+.chibi-badge {
+    margin-top: -6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    background: rgba(20, 9, 14, 0.9);
+}
+
+.badge-sparkle {
+    font-family: var(--font-fauna);
+    color: var(--sparkle-gold);
+    border: 1.5px solid var(--sparkle-gold-border);
+    box-shadow: 0 0 14px rgba(235, 199, 141, 0.22);
+}
+
+.badge-sparxie {
+    font-family: var(--font-sparx-pixel);
+    color: var(--sparxie-cyan);
+    border: 1.5px solid var(--sparxie-cyan);
+    box-shadow: 0 0 14px rgba(77, 232, 255, 0.25);
+}
+
+/* ==========================================================================
+   CENTRAL LINKTREE WINDOW (Sparxie Chrome + Sparkle Velvet Stage)
+   ========================================================================== */
+.linktree-window {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 500px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 2px solid var(--sparxie-border);
+    background: #23131d;
+    box-shadow:
+        10px 10px 0 var(--sparxie-ink-dark),
+        0 24px 60px rgba(8, 2, 6, 0.72);
+}
+
+.window-neon-stripe {
+    height: 4px;
+    width: 100%;
+    background: linear-gradient(90deg, var(--sparxie-magenta) 0%, var(--sparxie-cyan) 55%, var(--sparkle-gold) 100%);
+}
+
+/* Sparxie Cream Window Titlebar */
+.window-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: 44px;
+    padding: 0 16px;
+    background: linear-gradient(100deg, var(--sparxie-cream) 55%, var(--sparxie-cream-tint) 100%);
+    border-bottom: 2px solid var(--sparxie-ink-dark);
+}
+
+.window-title-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.window-filename {
+    font-family: var(--font-sparx-mono);
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--sparxie-maroon);
+    white-space: nowrap;
+}
+
+.window-sep {
+    color: var(--sparxie-crimson);
+    font-weight: 700;
+}
+
+.window-mode-tag {
+    font-family: var(--font-sparx-pixel);
+    font-size: 12px;
+    font-weight: 700;
+    color: #8c2c47;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.window-pips {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.pip {
+    width: 19px;
+    height: 19px;
+    border-radius: 3px;
+    border: 2px solid var(--sparxie-maroon);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Inner Theatrical Camera Stage */
+.window-body {
+    position: relative;
+    padding: 24px 24px 28px;
+    background-color: #21101a;
+    background-image:
+        radial-gradient(ellipse 75% 240px at 50% 0%, rgba(179, 18, 47, 0.34) 0%, rgba(33, 16, 26, 0) 100%),
+        repeating-linear-gradient(135deg, rgba(41, 31, 36, 0.52) 0 14px, rgba(45, 24, 38, 0.52) 14px 28px);
+    overflow: hidden;
+}
+
+/* Sparxie Cyan Camera Corner Brackets */
+.cam-corner {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.cam-tl {
+    top: 12px;
+    left: 12px;
+    border-top: 2.5px solid var(--sparxie-cyan);
+    border-left: 2.5px solid var(--sparxie-cyan);
+}
+
+.cam-tr {
+    top: 12px;
+    right: 12px;
+    border-top: 2.5px solid var(--sparxie-cyan);
+    border-right: 2.5px solid var(--sparxie-cyan);
+}
+
+.cam-bl {
+    bottom: 12px;
+    left: 12px;
+    border-bottom: 2.5px solid var(--sparxie-cyan);
+    border-left: 2.5px solid var(--sparxie-cyan);
+}
+
+.cam-br {
+    bottom: 12px;
+    right: 12px;
+    border-bottom: 2.5px solid var(--sparxie-cyan);
+    border-right: 2.5px solid var(--sparxie-cyan);
+}
+
+/* Dynamic Burst Layer */
+.burst-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+    overflow: hidden;
+}
+
+.burst-particle {
+    position: absolute;
+    bottom: 20px;
+    animation: burst-rise 1.9s ease-out forwards;
+}
+
+/* Live Stream HUD Strip */
+.hud-strip {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 22px;
+    padding: 0 6px;
+}
+
+.hud-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.hud-live {
+    font-family: var(--font-sparx-pixel);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #ffffff;
+    background: var(--sparxie-live);
+    padding: 2px 9px;
+    border-radius: 4px;
+    box-shadow: 0 0 12px rgba(214, 43, 75, 0.65);
+    animation: live-dot-pulse 2s ease-in-out infinite;
+}
+
+.hud-rec {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-sparx-pixel);
+    font-size: 12px;
+    color: var(--sparxie-cyan);
+    background: rgba(16, 7, 12, 0.8);
+    padding: 2px 8px;
+    border-radius: 4px;
+    border: 1px solid rgba(77, 232, 255, 0.25);
+}
+
+.rec-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--sparxie-cyan);
+    animation: rec-blink 1.2s steps(1) infinite;
+}
+
+.hud-dual-pill {
+    font-family: var(--font-sparx-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--sparkle-gold);
+    background: rgba(16, 7, 12, 0.78);
+    border: 1px solid rgba(201, 155, 99, 0.55);
+    padding: 3px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+}
+
+/* ==========================================================================
+   PROFILE HERO (Dual-Mask Interactive Avatar + Sparkle/Sparxie Typography)
+   ========================================================================== */
+.profile-hero {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     text-align: center;
-    margin-top: 20px;
-    color: var(--text);
 }
 
-h2 {
-    font-size: 2rem;
-    font-weight: 900;
-    text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.342);
+.avatar-stage {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin: 6px 0 18px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    outline: none;
+}
+
+.avatar-stage:focus-visible .avatar-ring {
+    outline: 3px solid var(--sparxie-cyan);
+    outline-offset: 4px;
+}
+
+.avatar-halo {
+    position: absolute;
+    width: 178px;
+    height: 178px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(196, 42, 48, 0.45) 0%,
+        rgba(255, 79, 216, 0.2) 45%,
+        rgba(235, 199, 141, 0.14) 65%,
+        transparent 75%
+    );
+    filter: blur(10px);
+    animation: hero-aura-breathe 4.4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.avatar-ring {
+    position: relative;
+    z-index: 2;
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+    padding: 4px;
+    background: linear-gradient(135deg, var(--sparkle-gold) 0%, var(--sparxie-magenta) 50%, var(--sparxie-cyan) 100%);
+    box-shadow:
+        0 10px 28px rgba(8, 2, 5, 0.72),
+        0 0 0 3px var(--sparxie-ink-dark);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.avatar-stage:hover .avatar-ring {
+    transform: scale(1.04);
+}
+
+.avatar-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2.5px solid #1c0b13;
+}
+
+/* Dual Masks Perched on Avatar Corners */
+.mask-ornament {
+    position: absolute;
+    z-index: 4;
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+    pointer-events: none;
+    filter: drop-shadow(0 6px 12px rgba(8, 2, 6, 0.85));
+    transition: transform 0.48s cubic-bezier(0.22, 0.85, 0.28, 1);
+}
+
+.mask-sparkle {
+    top: -14px;
+    left: -24px;
+    transform: rotate(-14deg);
+}
+
+.mask-sparxie {
+    top: -16px;
+    right: -24px;
+    transform: rotate(14deg);
+}
+
+.avatar-stage:hover .mask-sparkle,
+.avatar-stage.is-unmasked .mask-sparkle {
+    transform: translate(-10px, -10px) rotate(-28deg) scale(1.1);
+}
+
+.avatar-stage:hover .mask-sparxie,
+.avatar-stage.is-unmasked .mask-sparxie {
+    transform: translate(10px, -10px) rotate(28deg) scale(1.1);
+}
+
+.profile-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.profile-eyebrow {
+    margin: 0;
+    font-family: var(--font-sparx-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sparxie-cream-tint);
+}
+
+.profile-name {
+    margin: 2px 0 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 0.96;
     text-transform: uppercase;
 }
 
-p {
-    font-size: 1rem;
-    font-weight: bold;
+.name-first {
+    font-family: var(--font-cinzel);
+    font-weight: 700;
+    font-size: clamp(30px, 7.5vw, 40px);
+    letter-spacing: -0.02em;
+    color: var(--sparkle-gold-light);
+    text-shadow: 3px 3px 0 rgba(110, 20, 28, 0.8);
 }
 
+.name-last {
+    font-family: var(--font-sparx-display);
+    font-weight: 800;
+    font-size: clamp(28px, 7vw, 38px);
+    letter-spacing: 0.08em;
+    background: linear-gradient(180deg, #f5e4c4 0%, #d9b87d 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(2px 2px 0 rgba(18, 8, 8, 0.85));
+}
+
+.profile-bio {
+    margin: 4px 0 0;
+    font-family: var(--font-fauna);
+    font-size: 13.5px;
+    letter-spacing: 0.06em;
+    color: #ead8c6;
+}
+
+.bio-accent {
+    font-family: var(--font-sparx-mono);
+    font-weight: 700;
+    color: var(--sparxie-cyan);
+}
+
+/* ==========================================================================
+   DECK DIVIDER
+   ========================================================================== */
+.deck-divider {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 22px 0 18px;
+}
+
+.divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201, 155, 99, 0.55), transparent);
+}
+
+.divider-label {
+    font-family: var(--font-sparx-pixel);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--sparkle-gold);
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   SOCIAL LINKS DECK (Fused Sparkle Velvet + Sparxie Playing-Card RGB Glitch)
+   ========================================================================== */
 .sosmed {
+    position: relative;
+    z-index: 3;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    margin-top: 30px;
+    gap: 13px;
 }
 
-a {
+.link-card {
+    position: relative;
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    align-items: center;
-    margin: 10px 0;
-    padding: 15px 20px;
-    width: 80%;
-    max-width: 400px;
-    border: 1px solid var(--stroke);
-    background: var(--main);
-    box-shadow: -3px 5px 10px 1px  rgba(0, 0, 0, 0.342);
-    border-radius: 10px;
-    color: var(--text);
+    gap: 14px;
+    padding: 10px 16px 10px 10px;
     text-decoration: none;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    font-weight: 600;
+    color: var(--sparkle-ink);
+    border-radius: 10px;
+    border: 2px solid var(--sparxie-border);
+    background: linear-gradient(135deg, rgba(45, 24, 38, 0.92) 0%, rgba(28, 12, 22, 0.96) 100%);
+    box-shadow: 6px 6px 0 var(--sparxie-ink-dark);
+    transition:
+        transform 0.22s cubic-bezier(0.2, 0.85, 0.3, 1),
+        box-shadow 0.22s ease,
+        border-color 0.22s ease;
 }
 
-a:hover {
-    transform: translateY(-5px);
-    box-shadow: 1px 1px 15px 1px rgba(0, 0, 0, 0.342);
-    opacity: 0.8;
+/* Sparxie Playing Card RGB Glitch Hover + Sparkle Gold Edge */
+.link-card:hover,
+.link-card:focus-visible {
+    outline: none;
+    transform: translateY(-4px);
+    border-color: var(--sparkle-gold);
+    box-shadow:
+        -5px 0 0 var(--sparxie-magenta),
+        5px 0 0 var(--sparxie-cyan),
+        0 0 24px rgba(255, 79, 216, 0.34);
 }
 
-footer {
+.link-card:active {
+    transform: translateY(-1px);
+}
+
+/* Left Cream Playing-Card Rank Tab (Sparxie Signature) */
+.card-rank-tab {
+    width: 42px;
+    height: 46px;
+    flex-shrink: 0;
+    border-radius: 7px;
+    border: 2px solid var(--sparxie-ink-dark);
+    background: linear-gradient(160deg, var(--sparxie-cream) 0%, var(--sparxie-cream-tint) 100%);
+    box-shadow: 2px 2px 0 rgba(167, 51, 70, 0.85);
     display: flex;
     flex-direction: column;
     align-items: center;
-    color: var(--text);
+    justify-content: center;
+    line-height: 1;
+    gap: 2px;
+}
+
+.rank-char {
+    font-family: var(--font-sparx-display);
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.rank-suit {
+    font-size: 13px;
+}
+
+.card-rank-tab.suit-red {
+    color: var(--sparxie-crimson);
+}
+
+.card-rank-tab.suit-dark {
+    color: var(--sparxie-maroon);
+}
+
+.card-main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+}
+
+.card-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: var(--sparkle-gold-light);
+    background: rgba(140, 44, 71, 0.38);
+    border: 1.5px solid rgba(201, 155, 99, 0.45);
+    transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+}
+
+.link-card:hover .card-icon {
+    background: rgba(255, 79, 216, 0.2);
+    border-color: var(--sparxie-cyan);
+    color: var(--sparxie-cyan);
+}
+
+.card-copy {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.card-title {
+    font-family: var(--font-cinzel);
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.03em;
+    color: var(--sparkle-gold-light);
+    transition: text-shadow 0.22s ease;
+}
+
+.link-card:hover .card-title {
+    text-shadow:
+        2px 0 0 rgba(255, 79, 216, 0.65),
+        -2px 0 0 rgba(77, 232, 255, 0.65);
+}
+
+.card-handle {
+    font-family: var(--font-sparx-mono);
+    font-size: 12.5px;
+    color: #d9c3ba;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.card-action {
+    font-family: var(--font-sparx-mono);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--sparkle-gold);
+    padding-right: 2px;
+    transition: transform 0.22s ease, color 0.22s ease;
+}
+
+.link-card:hover .card-action {
+    transform: translate(3px, -3px);
+    color: var(--sparxie-cyan);
+}
+
+/* ==========================================================================
+   INTERACTIVE REACTION & SHARE BAR (Sparxie Live Stream Footer Bar)
+   ========================================================================== */
+.reaction-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 18px;
+    background: #190d14;
+    border-top: 1.5px solid var(--sparxie-magenta);
+}
+
+.reaction-btn,
+.share-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 13px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: var(--font-sparx-mono);
+    font-size: 12.5px;
+    font-weight: 700;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.reaction-btn {
+    color: var(--sparxie-cream);
+    background: rgba(167, 51, 70, 0.22);
+    border: 1.5px solid rgba(255, 79, 216, 0.6);
+}
+
+.reaction-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--sparxie-magenta);
+    box-shadow: 0 0 14px rgba(255, 79, 216, 0.35);
+}
+
+.reaction-btn:active {
+    transform: scale(0.95);
+}
+
+.reaction-count {
+    font-family: var(--font-sparx-pixel);
+    color: var(--sparxie-yellow);
+    font-size: 13.5px;
+}
+
+.share-btn {
+    color: #2a0e12;
+    background: linear-gradient(165deg, #f5e4c4 0%, #dfc08e 100%);
+    border: 1.5px solid var(--sparxie-ink-dark);
+    box-shadow: 3px 3px 0 var(--sparxie-ink-dark);
+}
+
+.share-btn:hover {
+    transform: translate(-1px, -2px);
+    box-shadow: 4px 4px 0 var(--sparxie-ink-dark);
+}
+
+.share-btn.is-copied {
+    background: var(--sparxie-cyan);
+    color: #120808;
+}
+
+/* ==========================================================================
+   DUAL-THEME FOOTER
+   ========================================================================== */
+.site-footer {
+    position: relative;
+    z-index: 2;
     width: 100%;
-    margin-top: 10%;
+    padding: 10px 18px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
 }
 
-span {
-    font-weight: 600;
+.footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-sparx-mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--sparxie-cream);
 }
 
-.footer-svg{
-    width: 100%;
+.footer-spade {
+    color: var(--sparxie-magenta);
+    font-size: 16px;
 }
 
-.footer-svg svg {
-    margin-bottom: -5px;
+.footer-note {
+    margin: 0;
+    font-size: 12px;
+    color: rgba(217, 195, 186, 0.78);
+}
+
+/* ==========================================================================
+   KEYFRAME ANIMATIONS
+   ========================================================================== */
+@keyframes marquee-scroll {
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes hero-aura-breathe {
+    0%, 100% { opacity: 0.75; transform: scale(0.96); }
+    50% { opacity: 1; transform: scale(1.07); }
+}
+
+@keyframes live-dot-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.92); }
+}
+
+@keyframes rec-blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0.25; }
+}
+
+@keyframes chibi-bob {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes petal-drift {
+    0% { transform: translate3d(0, 18px, 0) rotate(0deg) scale(0.85); opacity: 0; }
+    20% { opacity: 0.78; }
+    80% { opacity: 0.65; }
+    100% { transform: translate3d(-28px, -84px, 0) rotate(135deg) scale(1.06); opacity: 0; }
+}
+
+@keyframes pixel-heart-rise {
+    0% { transform: translate3d(0, 18px, 0) scale(0.7); opacity: 0; }
+    20% { opacity: 0.9; transform: translate3d(-6px, -12px, 0) scale(1); }
+    60% { opacity: 0.82; transform: translate3d(8px, -74px, 0) scale(1.06); }
+    100% { transform: translate3d(-8px, -150px, 0) scale(0.85); opacity: 0; }
+}
+
+@keyframes burst-rise {
+    0% { transform: translate3d(0, 0, 0) scale(0.6) rotate(0deg); opacity: 0; }
+    18% { opacity: 1; transform: translate3d(var(--dx, 6px), -28px, 0) scale(1.1) rotate(8deg); }
+    100% { transform: translate3d(calc(var(--dx, 6px) * 1.8), -220px, 0) scale(0.8) rotate(-14deg); opacity: 0; }
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1020px) {
+    .chibi-cameo {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .stage-wrapper {
+        padding: 24px 12px 18px;
+    }
+
+    .window-body {
+        padding: 20px 16px 24px;
+    }
+
+    .window-mode-tag {
+        display: none;
+    }
+
+    .window-sep {
+        display: none;
+    }
+
+    .avatar-ring {
+        width: 118px;
+        height: 118px;
+    }
+
+    .mask-ornament {
+        width: 50px;
+        height: 50px;
+    }
+
+    .mask-sparkle {
+        left: -18px;
+    }
+
+    .mask-sparxie {
+        right: -18px;
+    }
+
+    .link-card {
+        padding: 9px 12px 9px 9px;
+        gap: 10px;
+    }
+
+    .card-rank-tab {
+        width: 38px;
+        height: 42px;
+    }
+
+    .reaction-bar {
+        padding: 10px 14px;
+    }
+}
+
+/* Reduced Motion Compliance */
+@media (prefers-reduced-motion: reduce) {
+    .marquee-track,
+    .avatar-halo,
+    .hud-live,
+    .rec-dot,
+    .chibi-img,
+    .ambient-petal,
+    .ambient-heart,
+    .burst-particle {
+        animation: none !important;
+    }
+
+    .link-card:hover,
+    .link-card:focus-visible {
+        transform: none;
+        box-shadow: 6px 6px 0 var(--sparxie-ink-dark);
+    }
+
+    .link-card:hover .card-title {
+        text-shadow: none;
+    }
 }
